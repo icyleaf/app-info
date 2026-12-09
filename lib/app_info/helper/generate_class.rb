@@ -17,13 +17,23 @@ module AppInfo::Helper
       end
     end
 
+    # Names that must never be overwritten by resource-type accessors.
+    # Redefining any of these on the class would corrupt every subsequent
+    # instantiation in the same process (e.g. a resource type named
+    # "initialize" would replace Package#initialize with a zero-arity method,
+    # causing ArgumentError on the next Package.new call).
+    RESERVED_METHOD_NAMES = (
+      Object.instance_methods +
+      Object.private_instance_methods
+    ).map(&:to_s).freeze
+
     def define_instance_method(key, value)
-      instance_variable_set("@#{key}", value)
-      self.class.class_eval <<-RUBY, __FILE__, __LINE__ + 1
-        def #{key}
-          @#{key}
-        end
-      RUBY
+      return if RESERVED_METHOD_NAMES.include?(key.to_s)
+
+      ivar = :"@#{key}"
+      instance_variable_set(ivar, value)
+      method_sym = key.to_sym
+      self.class.define_method(method_sym) { instance_variable_get(ivar) }
     end
   end
 end
