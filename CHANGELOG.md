@@ -406,7 +406,9 @@ Dropped Ruby 2.5 ~ 3.0 support (no changes required.).
 
 - Updated dependency of CFPropertly list be a range between 2.3.4. (thanks @[cschroed](https://github.com/cschroed))
 
-[Unreleased]: https://github.com/icyleaf/app-info/compare/v3.4.0..HEAD
+[Unreleased]: https://github.com/icyleaf/app-info/compare/v3.4.2..HEAD
+[3.4.2]: https://github.com/icyleaf/app-info/compare/v3.4.1...v3.4.2
+[3.4.1]: https://github.com/icyleaf/app-info/compare/v3.4.0...v3.4.1
 [3.4.0]: https://github.com/icyleaf/app-info/compare/v3.3.2...v3.4.0
 [3.3.2]: https://github.com/icyleaf/app-info/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/icyleaf/app-info/compare/v3.3.0...v3.3.1
