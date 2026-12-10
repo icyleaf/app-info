@@ -47,14 +47,14 @@ module AppInfo
     def package_name
       return unless manifest?
 
-      manifest.root.attributes['package']
+      attribute_value(manifest.root, 'package')
     end
 
     # @return [String, nil]
     def version_name
       return unless manifest?
 
-      manifest.root.attributes['versionName']
+      attribute_value(manifest.root, 'versionName')
     end
     alias release_version version_name
 
@@ -62,7 +62,7 @@ module AppInfo
     def version_code
       return unless manifest?
 
-      manifest.root.attributes['versionCode']
+      attribute_value(manifest.root, 'versionCode')
     end
     alias build_version version_code
 
@@ -116,6 +116,29 @@ module AppInfo
       @metadata_path = nil
       @manifest_path = nil
       @symbol_path = nil
+    end
+
+    private
+
+    # Read an attribute by local name, tolerating namespaced attributes.
+    #
+    # rexml >= 3.4.5 no longer matches prefixed attributes by their local name
+    # only (e.g. `attributes['versionName']` for `android:versionName`), so a
+    # plain lookup returns nil for namespaced manifest attributes.
+    def attribute_value(element, name)
+      return nil if element.nil?
+
+      attributes = element.attributes
+      direct = attributes[name]
+      return direct unless direct.nil?
+
+      attributes.each_attribute do |attr|
+        next if attr.prefix == 'xmlns'
+
+        return attr.value if attr.name == name
+      end
+
+      nil
     end
   end
 end

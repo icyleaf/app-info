@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 > List all changes before release a new version.
 
+## [3.4.2] (2026-12-09)
+
+### Changed
+
+- Require `android_parser >= 2.8.0`, which adds compatibility with `rexml >= 3.4.5` (prefixed attribute lookup and `REXML::Text` node handling in manifest parsing).
+
+### Fixed
+
+- Fix process-wide denial of service when parsing an AAB whose `resources.pb` declares a resource type named `initialize` (or any other built-in Ruby method). `define_instance_method` now skips reserved names and uses `define_method` instead of `class_eval` string interpolation, eliminating both the clobber and the code-injection risk.
+- Fix `Proguard` manifest parsing under `rexml >= 3.4.5`: `version_name`/`version_code` now read namespaced attributes (`android:versionName`, `android:versionCode`) by local name instead of relying on rexml's removed local-name lookup.
+
 ## [3.4.1] (2026-10-31)
 
 ### Fixed
@@ -400,7 +411,9 @@ Dropped Ruby 2.5 ~ 3.0 support (no changes required.).
 
 - Updated dependency of CFPropertly list be a range between 2.3.4. (thanks @[cschroed](https://github.com/cschroed))
 
-[Unreleased]: https://github.com/icyleaf/app-info/compare/v3.4.0..HEAD
+[Unreleased]: https://github.com/icyleaf/app-info/compare/v3.4.2..HEAD
+[3.4.2]: https://github.com/icyleaf/app-info/compare/v3.4.1...v3.4.2
+[3.4.1]: https://github.com/icyleaf/app-info/compare/v3.4.0...v3.4.1
 [3.4.0]: https://github.com/icyleaf/app-info/compare/v3.3.2...v3.4.0
 [3.3.2]: https://github.com/icyleaf/app-info/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/icyleaf/app-info/compare/v3.3.0...v3.3.1
