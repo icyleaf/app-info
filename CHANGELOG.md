@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - Fix process-wide denial of service when parsing an AAB whose `resources.pb` declares a resource type named `initialize` (or any other built-in Ruby method). `define_instance_method` now skips reserved names and uses `define_method` instead of `class_eval` string interpolation, eliminating both the clobber and the code-injection risk.
+- Fix `Proguard` manifest parsing under `rexml >= 3.4.5`: `version_name`/`version_code` now read namespaced attributes (`android:versionName`, `android:versionCode`) by local name instead of relying on rexml's removed local-name lookup.
 
 ## [3.4.1] (2026-10-31)
 
