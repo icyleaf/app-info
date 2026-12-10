@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [3.4.2] (2026-12-09)
 
+### Changed
+
+- Require `android_parser >= 2.8.0`, which adds compatibility with `rexml >= 3.4.5` (prefixed attribute lookup and `REXML::Text` node handling in manifest parsing).
+
 ### Fixed
 
 - Fix process-wide denial of service when parsing an AAB whose `resources.pb` declares a resource type named `initialize` (or any other built-in Ruby method). `define_instance_method` now skips reserved names and uses `define_method` instead of `class_eval` string interpolation, eliminating both the clobber and the code-injection risk.
